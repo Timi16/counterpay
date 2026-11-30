@@ -9,6 +9,15 @@ const schema = z.object({
   BETTER_AUTH_SECRET: z.string().min(32).optional(),
   /** Public address of the frontend. Receipt and checkout links use it. */
   APP_URL: z.url().default('http://localhost:3000'),
+  /** SMTP. The defaults are for Resend, where the password is an API key. */
+  SMTP_HOST: z.string().min(1).default('smtp.resend.com'),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  SMTP_USER: z.string().default('resend'),
+  SMTP_PASSWORD: z
+    .string()
+    .optional()
+    .transform((value) => value || undefined),
+  MAIL_FROM: z.string().min(3).default('CounterPay <onboarding@resend.dev>'),
   /** Number of trusted proxies in front of the API. */
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(0),
   // Version 1 runs on Testnet only, so mainnet cannot be configured by accident.
