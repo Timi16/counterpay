@@ -21,6 +21,10 @@ pnpm start
 
 Open `http://localhost:3000`. Create an account, then add a Stellar Testnet address that has a USDC trustline. Control-C stops everything. Data stays in `apps/backend/.pgdata`.
 
+### Email codes
+
+New accounts confirm their email with a code. Put a [Resend](https://resend.com) API key in `apps/backend/.env` as `SMTP_PASSWORD`, then restart. Resend's test sender only reaches your own Resend address, so verify a domain and set `MAIL_FROM` before anyone else signs up. Without a key, the API prints codes in the terminal. Any other SMTP server works through `SMTP_HOST`, `SMTP_PORT` and `SMTP_USER`.
+
 `pnpm start` writes `apps/backend/.env` the first time, with a new login secret. If the API is not on port 4000, set `BACKEND_URL` before `pnpm build`, because the website fixes it at build time.
 
 ## Layout

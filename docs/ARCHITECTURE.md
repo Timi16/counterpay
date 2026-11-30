@@ -41,7 +41,7 @@ The rule everything else serves: **a detected transaction is not a payment. A sa
 | D9 | What time counts? | Ledger close time, not the time we noticed. | A slow watcher must not penalise a customer. |
 | D10 | Does CounterPay hold keys or funds? | No. Payments go straight to the merchant. | Removes custody risk. |
 | D11 | How does the checkout get live status? | Polls every 2 seconds. | Simple and sufficient for ledgers that close about every 5 seconds. |
-| D12 | Login | Email and password through Better Auth, run inside NestJS. | Merchants may not have a wallet on the till device. |
+| D12 | Login | Email and password through Better Auth, run inside NestJS. A six-digit emailed code confirms the address before the first sign-in and resets a password. | Merchants may not have a wallet on the till device. |
 | D13 | Backend | NestJS owns all business logic, database access and Stellar network access. | One place enforces the payment rules. Modules and dependency injection make them easy to test. |
 | D14 | Frontend | Next.js as the interface only. It calls the NestJS API and never touches the database. | No second path to the data. |
 | D15 | Monitoring process | Same NestJS codebase, started as a separate worker process. | Shared code, but API traffic or an API crash does not stop payment detection. |
@@ -355,6 +355,7 @@ Served by the NestJS API process. The OpenAPI document is available at `/api/doc
 | `GET /api/reports/reconciliation` | Merchant | Sale and chain comparison |
 | `POST /api/reconciliation/run` | Merchant | Compare sales not checked in the last day |
 | `POST /api/reconciliation/sales/:code` | Merchant | Compare one sale now |
+| `/api/auth/*` | Public | Sign up, sign in, confirm email, reset password |
 | `GET /api/health` | Public | API and worker status |
 
 No endpoint can set a sale to Paid.
@@ -427,9 +428,12 @@ Transfers that no sale accounts for appear in the needs-attention list. Reconcil
 - The asset issuer and contract come from server configuration, never from the request.
 - The network is checked at startup. Testnet and mainnet settings cannot be mixed.
 - CSV cells starting with `=`, `+`, `-` or `@` are escaped so spreadsheets do not run them.
+- Confirming an email needs the code and the password together. Otherwise an owner could confirm an account a stranger opened with their address, and the stranger could change the receiving address.
+- An unconfirmed account is replaced by the next sign-up with that address.
+- Codes are stored hashed, last 10 minutes and allow 5 tries. One per minute and six per hour for each address, whether or not it has an account.
 - Secrets stay in environment variables and out of the repository.
 
-Backend configuration: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `STELLAR_NETWORK_PASSPHRASE`, `STELLAR_RPC_URL`, `HORIZON_URL`, `USDC_ISSUER`, `USDC_CONTRACT`, `APP_URL`.
+Backend configuration: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `STELLAR_NETWORK_PASSPHRASE`, `STELLAR_RPC_URL`, `HORIZON_URL`, `USDC_ISSUER`, `APP_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`.
 
 Frontend configuration: `BACKEND_URL`, `WALLETCONNECT_PROJECT_ID`. The frontend holds no secrets.
 
