@@ -1,0 +1,307 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-29T20:00:00Z"
+ },
+ "title": "CounterPay Screens",
+ "launch": {
+  "view": "canvas",
+  "page": "landing"
+ },
+ "pages": [
+  {
+   "id": "landing",
+   "name": "Landing"
+  },
+  {
+   "id": "pay",
+   "name": "Taking a payment"
+  },
+  {
+   "id": "dash",
+   "name": "Dashboard"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 5094,
+   "title": "Landing page",
+   "page": "landing",
+   "expand": "fill"
+  },
+  "NewSale.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "1. New sale",
+   "page": "pay",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Till.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "2. Till: waiting",
+   "page": "pay",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TillVerifying.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "3. Till: verifying",
+   "page": "pay",
+   "expand": "fill"
+  },
+  "TillPaid.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "4. Till: paid",
+   "page": "pay",
+   "expand": "fill"
+  },
+  "TillProblem.dc.html": {
+   "x": 0,
+   "y": 920,
+   "w": 1280,
+   "h": 800,
+   "title": "Underpaid by the smallest unit",
+   "page": "pay",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TillExpired.dc.html": {
+   "x": 1360,
+   "y": 920,
+   "w": 1280,
+   "h": 800,
+   "title": "Expired",
+   "page": "pay",
+   "expand": "fill"
+  },
+  "TillDelayed.dc.html": {
+   "x": 0,
+   "y": 1840,
+   "w": 1280,
+   "h": 800,
+   "title": "Confirmation delayed",
+   "page": "pay",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TillFinal.dc.html": {
+   "x": 1360,
+   "y": 1840,
+   "w": 1280,
+   "h": 800,
+   "title": "Time is up, last check",
+   "page": "pay",
+   "expand": "fill"
+  },
+  "TillOpen.dc.html": {
+   "x": 2720,
+   "y": 1960,
+   "w": 1280,
+   "h": 800,
+   "title": "Code reopened from a pending sale",
+   "page": "pay",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Phone.dc.html": {
+   "x": 2720,
+   "y": 920,
+   "w": 390,
+   "h": 860,
+   "title": "Customer phone: pay",
+   "page": "pay",
+   "is_interactive": true
+  },
+  "PhoneProblem.dc.html": {
+   "x": 3190,
+   "y": 920,
+   "w": 390,
+   "h": 900,
+   "title": "Customer phone: wrong asset",
+   "page": "pay",
+   "is_interactive": true
+  },
+  "PhoneVerifying.dc.html": {
+   "x": 3660,
+   "y": 920,
+   "w": 390,
+   "h": 860,
+   "title": "Customer phone: verifying",
+   "page": "pay",
+   "is_interactive": true
+  },
+  "PhonePaid.dc.html": {
+   "x": 4130,
+   "y": 920,
+   "w": 390,
+   "h": 860,
+   "title": "Customer phone: paid",
+   "page": "pay",
+   "is_interactive": true
+  },
+  "PhoneExpired.dc.html": {
+   "x": 4600,
+   "y": 920,
+   "w": 390,
+   "h": 860,
+   "title": "Customer phone: expired",
+   "page": "pay",
+   "is_interactive": true
+  },
+  "Receipt.dc.html": {
+   "x": 5070,
+   "y": 920,
+   "w": 720,
+   "h": 1170,
+   "title": "Receipt",
+   "page": "pay",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "Home",
+   "page": "dash",
+   "expand": "fill"
+  },
+  "Sales.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 990,
+   "title": "Sales",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaleDetail.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 750,
+   "title": "Sale detail: paid",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SalePending.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 750,
+   "title": "Sale detail: pending",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaleRetried.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 840,
+   "title": "Sale detail: paid after retries",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Attention.dc.html": {
+   "x": 0,
+   "y": 1480,
+   "w": 1440,
+   "h": 860,
+   "title": "Needs attention",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Reports.dc.html": {
+   "x": 1520,
+   "y": 1480,
+   "w": 1440,
+   "h": 1820,
+   "title": "Reports",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 3040,
+   "y": 1480,
+   "w": 1440,
+   "h": 830,
+   "title": "Settings",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SignIn.dc.html": {
+   "x": 4560,
+   "y": 1480,
+   "w": 1440,
+   "h": 860,
+   "title": "Sign in",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SignUp.dc.html": {
+   "x": 6080,
+   "y": 1480,
+   "w": 1440,
+   "h": 860,
+   "title": "Create account",
+   "page": "dash",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "NewSale.dc.html",
+  "Till.dc.html",
+  "TillVerifying.dc.html",
+  "TillPaid.dc.html",
+  "TillProblem.dc.html",
+  "TillExpired.dc.html",
+  "TillDelayed.dc.html",
+  "TillFinal.dc.html",
+  "TillOpen.dc.html",
+  "Phone.dc.html",
+  "PhoneProblem.dc.html",
+  "PhoneVerifying.dc.html",
+  "PhonePaid.dc.html",
+  "PhoneExpired.dc.html",
+  "Receipt.dc.html",
+  "Home.dc.html",
+  "Sales.dc.html",
+  "SaleDetail.dc.html",
+  "SalePending.dc.html",
+  "SaleRetried.dc.html",
+  "Attention.dc.html",
+  "Reports.dc.html",
+  "Settings.dc.html",
+  "SignIn.dc.html",
+  "SignUp.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

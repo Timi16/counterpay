@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New sale</title>
+<script src="./support.js"></script>
+<script src="@GSAP"></script>
+<script src="@CP"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap"><style>body{margin:0;background:#F6F7FA}a{color:#344ABE}a:hover{color:#161B48}*{box-sizing:border-box}button,input,select{font:inherit}:focus-visible{outline:3px solid #344ABE;outline-offset:2px}@keyframes spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+</helmet>
+<div style="font-family:'Funnel Sans',system-ui,sans-serif;color:#161B48;font-size:16px;line-height:1.5;min-height:800px;background:#F6F7FA;display:flex;flex-wrap:wrap">
+<section style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;padding:24px clamp(16px,3.500vw,48px) 32px">
+<header style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a href="Home.dc.html" aria-label="CounterPay home" style="display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-weight:600;font-size:18px"><svg width="18" height="22" viewBox="0 0 32 40" aria-hidden="true" style="flex:none"><path fill="#F0622D" fill-rule="evenodd" d="M16 0a16 16 0 0 1 0 32H8v8H0V16A16 16 0 0 1 16 0zM10.500 10.500v11h11v-11z"/></svg><span>CounterPay</span></a><a href="Home.dc.html" style="margin-left:auto;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Home</a></header>
+<div style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:40px 0">
+<h1 style="margin:0;font-size:16px;font-weight:500;color:#545B7E">New sale</h1>
+<p aria-live="polite" style="margin:0;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-weight:500;line-height:1"><span style="font-size:clamp(72px,11vw,148px)">{{ amount }}</span><span style="font-size:32px;color:#545B7E">USDC</span></p>
+<p style="margin:14px 0 0;font-size:15px;color:#545B7E;max-width:46ch">The customer pays this exact amount in one payment. It goes straight to your address.</p>
+</div>
+<div style="border-top:1px solid #DDE1EC;padding-top:20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:16px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:0"><label for="ref" style="font-size:14px;color:#545B7E">Your reference (optional)</label><input id="ref" value="Table 4" maxlength="64" style="height:46px;border:1px solid #8B92B3;border-radius:6px;padding:0 12px;background:#fff;color:#161B48;width:100%"></div><div style="display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:0"><label for="desc" style="font-size:14px;color:#545B7E">Description (optional)</label><input id="desc" value="Lunch" maxlength="200" style="height:46px;border:1px solid #8B92B3;border-radius:6px;padding:0 12px;background:#fff;color:#161B48;width:100%"></div></div>
+<div style="display:flex;gap:10px 28px;flex-wrap:wrap;font-size:14px;color:#545B7E;align-items:center">
+<span style="display:inline-flex;gap:8px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="10" fill="#0B5E4E"/><path d="m7.600 12.400 3 3 5.800-6.400" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Paying to <span style="font-family:'Martian Mono',ui-monospace,monospace;font-size:13px;color:#161B48">GAC3I…OZZG</span>, which can receive USDC</span></span>
+<span>Expires 15 minutes after you charge</span>
+<a href="Settings.dc.html" style="min-height:44px;display:inline-flex;align-items:center">Change</a>
+</div></div>
+</section>
+<section aria-label="Amount keypad" style="flex:1 1 420px;min-width:0;max-width:100%;background:#fff;border-left:1px solid #DDE1EC;display:flex;flex-direction:column">
+<div style="flex:1 1 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(84px,1fr);gap:1px;background:#DDE1EC;border-bottom:1px solid #DDE1EC"><button type="button" aria-label="1" onClick="{{ k1 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">1</button><button type="button" aria-label="2" onClick="{{ k2 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">2</button><button type="button" aria-label="3" onClick="{{ k3 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">3</button><button type="button" aria-label="4" onClick="{{ k4 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">4</button><button type="button" aria-label="5" onClick="{{ k5 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">5</button><button type="button" aria-label="6" onClick="{{ k6 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">6</button><button type="button" aria-label="7" onClick="{{ k7 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">7</button><button type="button" aria-label="8" onClick="{{ k8 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">8</button><button type="button" aria-label="9" onClick="{{ k9 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">9</button><button type="button" aria-label="Decimal point" onClick="{{ kdot }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">.</button><button type="button" aria-label="0" onClick="{{ k0 }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer">0</button><button type="button" aria-label="Delete last digit" onClick="{{ kback }}" style="min-height:84px;border:0;background:#fff;color:#161B48;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#161B48" stroke-width="2" aria-hidden="true"><path d="M9 5h11v14h-11l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></svg></button></div>
+<div style="padding:20px">
+<sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}"><a href="Till.dc.html" style="display:flex;align-items:center;justify-content:center;min-height:72px;border-radius:10px;background:#161B48;color:#fff;text-decoration:none;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:24px;font-weight:600">Charge {{ charge }} USDC</a></sc-if>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ true }}" style="width:100%;min-height:72px;border:0;border-radius:10px;background:#E3E6F0;color:#545B7E;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:24px;font-weight:600">Enter an amount</button></sc-if>
+</div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { raw: '5.00', fresh: true }; }
+press(k){ this.setState((s) => {
+  let raw = s.fresh && k !== 'back' ? '' : s.raw;
+  if (k === 'back') raw = raw.slice(0, -1);
+  else if (k === '.') { if (!raw.includes('.')) raw = (raw || '0') + '.'; }
+  else {
+    const dec = raw.split('.')[1];
+    if ((dec === undefined || dec.length < 2) && raw.replace('.', '').length < 8) raw = raw === '0' ? k : raw + k;
+  }
+  return { raw: raw, fresh: false };
+}); }
+renderVals(){
+  const raw = this.state.raw, ready = Number(raw) > 0, done = ready ? Number(raw).toFixed(2) : '0.00';
+  const out = { amount: raw === '' ? '0' : raw, charge: done, ready: ready, empty: !ready, kdot: () => this.press('.'), kback: () => this.press('back') };
+  for (let i = 0; i < 10; i++) out['k' + i] = () => this.press(String(i));
+  return out;
+}
+}
+</script>
+</body>
+</html>

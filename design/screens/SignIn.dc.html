@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+<script src="@GSAP"></script>
+<script src="@CP"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Funnel+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap"><style>body{margin:0;background:#F1F2F7}a{color:#344ABE}a:hover{color:#161B48}*{box-sizing:border-box}button,input,select{font:inherit}:focus-visible{outline:2px solid #344ABE;outline-offset:2px}a[data-nav]:hover{background:#E6E9F2}a[data-row]:hover,tr[data-row]:hover{background:#F7F8FB}button[data-q]:hover,a[data-q]:hover{background:#F4F5F9}a[data-p]:hover{background:#262C66;color:#fff}</style>
+</helmet>
+<div style="font-family:'Funnel Sans',system-ui,sans-serif;color:#161B48;font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;min-height:860px;background:#F1F2F7">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;padding:18px clamp(16px,3vw,40px) 40px">
+<div style="display:inline-flex;align-items:center;gap:9px;min-height:40px;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:18px;font-weight:600"><svg width="18" height="22" viewBox="0 0 32 40" aria-hidden="true" style="flex:none"><path fill="#F0622D" fill-rule="evenodd" d="M16 0a16 16 0 0 1 0 32H8v8H0V16A16 16 0 0 1 16 0zM10.500 10.500v11h11v-11z"/></svg><span>CounterPay</span></div>
+<main style="width:100%;max-width:400px;margin:auto;padding:28px 0">
+<h1 style="margin:0 0 18px;font-family:'Funnel Display',system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:34px;font-weight:500;line-height:1.1">{{ title }}</h1>
+<div style="background:#fff;border:1px solid #E4E7F0;border-radius:12px;padding:20px">
+<sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Sign in or create account" style="display:flex;gap:2px;margin-bottom:20px;padding:3px;border-radius:9px;background:#EEF0F5"><button type="button" aria-pressed="{{ tIn.on }}" onClick="{{ tIn.pick }}" style="flex:1 1 0;height:38px;padding:0 10px;border:0;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;background:{{ tIn.bg }};color:{{ tIn.fg }};box-shadow:{{ tIn.sh }}">Sign in</button><button type="button" aria-pressed="{{ tUp.on }}" onClick="{{ tUp.pick }}" style="flex:1 1 0;height:38px;padding:0 10px;border:0;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;background:{{ tUp.bg }};color:{{ tUp.fg }};box-shadow:{{ tUp.sh }}">Create account</button></div>
+<form onSubmit="{{ submit }}" novalidate="novalidate" style="display:flex;flex-direction:column;gap:16px;margin:0">
+<sc-if value="{{ creating }}" hint-placeholder-val="{{ false }}"><div><label for="biz" style="display:block;margin-bottom:6px;font-weight:500">Business name</label><div style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7294" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;position:absolute;left:12px;top:13px;pointer-events:none"><path d="M4 10.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-8.500M3 8l1.800-4.500h14.400L21 8a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/></svg><input id="biz" type="text" maxlength="80" autocomplete="organization" value="{{ biz }}" onChange="{{ setBiz }}" style="display:block;width:100%;height:44px;padding:0 12px 0 40px;border:1px solid #C3C9DB;border-radius:8px;background:#fff;color:#161B48;font-size:15px"></div><sc-if value="{{ bizErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="display:flex;gap:7px;align-items:center;margin:6px 0 0;font-size:13px;font-weight:500;color:#B3371F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3371F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Enter a business name</p></sc-if></div></sc-if>
+<div><label for="email" style="display:block;margin-bottom:6px;font-weight:500">Email</label><div style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7294" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;position:absolute;left:12px;top:13px;pointer-events:none"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7.500 8 5.500 8-5.500"/></svg><input id="email" type="email" autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" style="display:block;width:100%;height:44px;padding:0 12px 0 40px;border:1px solid #C3C9DB;border-radius:8px;background:#fff;color:#161B48;font-size:15px"></div><sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="display:flex;gap:7px;align-items:center;margin:6px 0 0;font-size:13px;font-weight:500;color:#B3371F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3371F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Enter your email</p></sc-if></div>
+<div><label for="pw" style="display:block;margin-bottom:6px;font-weight:500">Password</label><div style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7294" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;position:absolute;left:12px;top:13px;pointer-events:none"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><input id="pw" type="{{ pwType }}" autocomplete="{{ pwAuto }}" value="{{ pw }}" onChange="{{ setPw }}" style="display:block;width:100%;height:44px;padding:0 12px 0 40px;border:1px solid #C3C9DB;border-radius:8px;background:#fff;color:#161B48;font-size:15px;padding-right:66px"><button type="button" aria-pressed="{{ shown }}" aria-label="Show password" onClick="{{ toggle }}" style="position:absolute;right:2px;top:2px;width:60px;height:40px;border:0;border-radius:7px;background:transparent;color:#344ABE;font-size:13px;font-weight:600;cursor:pointer">{{ showWord }}</button></div><sc-if value="{{ creating }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font-size:13px;color:#5A6180">At least 10 characters</p></sc-if><sc-if value="{{ pwErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="display:flex;gap:7px;align-items:center;margin:6px 0 0;font-size:13px;font-weight:500;color:#B3371F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3371F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Too short</p></sc-if><sc-if value="{{ pwEmpty }}" hint-placeholder-val="{{ false }}"><p role="alert" style="display:flex;gap:7px;align-items:center;margin:6px 0 0;font-size:13px;font-weight:500;color:#B3371F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3371F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Enter your password</p></sc-if></div>
+<sc-if value="{{ serverErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="display:flex;gap:7px;align-items:center;margin:6px 0 0;font-size:13px;font-weight:500;color:#B3371F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3371F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Email or password is wrong.</p></sc-if>
+<button type="submit" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;background:#161B48;color:#fff;border:1px solid #161B48;height:44px;width:100%;font-size:15px">{{ action }}<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+</sc-if>
+<div role="status">
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><a data-p="" href="Home.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;background:#161B48;color:#fff;border:1px solid #161B48;height:44px;width:100%;font-size:15px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M3.500 10.500 12 3.500l8.500 7V19a1.500 1.500 0 0 1-1.500 1.500h-4V14.500H9v6H5A1.500 1.500 0 0 1 3.500 19z"/></svg>Go to Home</a></sc-if>
+<sc-if value="{{ created }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 14px">Next, add your receiving address.</p><a data-p="" href="Settings.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;background:#161B48;color:#fff;border:1px solid #161B48;height:44px;width:100%;font-size:15px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect x="3.500" y="6" width="17" height="13" rx="2.500"/><path d="M3.500 10.500h17M16 15h.1"/></svg>Go to Settings</a></sc-if>
+</div>
+</div>
+</main>
+</div>
+<div aria-hidden="true" style="flex:1.6 1 460px;min-width:0;min-height:420px;padding:10px;display:flex"><div style="position:relative;flex:1;overflow:hidden;border:1px solid #E4E7F0;border-radius:14px;background:#F6F7FA"><img src="/_blob/ccccd214d52901828b949390b9e07463" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 100%;display:block"></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","default":"in","options":["in","up"]},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: null, biz: '', email: '', pw: '', shown: false, tried: false, wrong: false, done: null }; }
+renderVals() {
+  const s = this.state;
+  const mode = s.mode || (this.props && this.props.mode) || 'in';
+  const creating = mode === 'up';
+  const email = s.email.trim().toLowerCase();
+  const bizOk = !creating || s.biz.trim().length > 0;
+  const emailOk = /^[^@ ]+@[^@ ]+[.][^@ ]+$/.test(email);
+  const pwOk = creating ? s.pw.length >= 10 : s.pw.length > 0;
+  const tab = (m) => ({ on: mode === m, bg: mode === m ? '#FFFFFF' : 'transparent', fg: mode === m ? '#161B48' : '#4C5375', sh: mode === m ? '0 1px 2px rgba(22,27,72,.12)' : 'none', pick: () => this.setState({ mode: m, tried: false, wrong: false }) });
+  const set = (key) => (e) => this.setState({ [key]: e.target.value, wrong: false });
+  return {
+    title: s.done === 'in' ? 'Signed in' : s.done === 'up' ? 'Account created' : creating ? 'Create account' : 'Sign in',
+    action: creating ? 'Create account' : 'Sign in',
+    form: !s.done, signedIn: s.done === 'in', created: s.done === 'up',
+    creating: creating, tIn: tab('in'), tUp: tab('up'),
+    biz: s.biz, email: s.email, pw: s.pw, setBiz: set('biz'), setEmail: set('email'), setPw: set('pw'),
+    pwType: s.shown ? 'text' : 'password', pwAuto: creating ? 'new-password' : 'current-password',
+    shown: s.shown, showWord: s.shown ? 'Hide' : 'Show', toggle: () => this.setState({ shown: !s.shown }),
+    bizErr: s.tried && !bizOk, emailErr: s.tried && !emailOk, pwErr: s.tried && creating && !pwOk, pwEmpty: s.tried && !creating && !pwOk,
+    serverErr: s.wrong,
+    submit: (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (!bizOk || !emailOk || !pwOk) return this.setState({ tried: true, wrong: false });
+      if (!creating && email === 'wrong@example.test') return this.setState({ tried: false, wrong: true });
+      return this.setState({ tried: false, wrong: false, done: mode });
+    }
+  };
+}
+}
+</script>
+</body>
+</html>
