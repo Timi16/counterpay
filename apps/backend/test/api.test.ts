@@ -10,6 +10,8 @@ import { ENV, parseEnv } from '../src/config/env.js';
 import { configureApp } from '../src/configure-app.js';
 import { DB, type Db } from '../src/database/database.module.js';
 import { payments, sales } from '../src/database/schema.js';
+import { MAILER, type Mail } from '../src/mail/mailer.js';
+import { authUsers, codeRequests } from '../src/database/schema.js';
 import { sep53Hash } from '../src/modules/merchants/merchants.module.js';
 import { HorizonService } from '../src/stellar/horizon.service.js';
 import { RpcService } from '../src/stellar/rpc.service.js';
@@ -25,6 +27,16 @@ let close: () => Promise<void>;
 let rpc: FakeRpc;
 let horizonPayments: HorizonPayment[] | null | Error = null;
 let users = 0;
+const outbox: Mail[] = [];
+/** The newest code sent to an address. Sending is not awaited, so wait for it. */
+async function codeFor(email: string, after = 0): Promise<string> {
+  for (let i = 0; i < 100; i++) {
+    const mail = outbox.slice(after).findLast((m) => m.to === email);
+    if (mail) return mail.subject.slice(0, 6);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  throw new Error(`No code for ${email}`);
+}
 
 beforeAll(async () => {
   const database = await freshDatabase();
@@ -49,6 +61,8 @@ beforeAll(async () => {
         return horizonPayments;
       },
     })
+    .overrideProvider(MAILER)
+    .useValue({ send: async (mail: Mail) => void outbox.push(mail) })
     .overrideProvider(ThrottlerStorage)
     .useValue({
       increment: async () => ({ totalHits: 1, timeToExpire: 1, isBlocked: false, timeToBlockExpire: 0 }),
@@ -71,11 +85,19 @@ beforeEach(() => {
 
 const http = () => request(app.getHttpServer());
 
-async function signUp() {
-  const response = await http()
-    .post('/api/auth/sign-up/email')
-    .set('Origin', 'http://localhost:3000')
-    .send({ name: 'Corner Shop', email: `m${++users}@example.test`, password: 'correct-horse-battery' });
+const PASSWORD = 'correct-horse-battery';
+const auth = (path: string, body: object) =>
+  http().post(`/api/auth${path}`).set('Origin', 'http://localhost:3000').send(body);
+const register = (email: string, password = PASSWORD) =>
+  auth('/sign-up/email', { name: 'Corner Shop', email, password });
+const confirm = (email: string, otp: string, password = PASSWORD) =>
+  auth('/email-otp/verify-email', { email, otp, password });
+
+async function signUp(email = `m${++users}@example.test`) {
+  const created = await register(email);
+  expect(created.status).toBe(200);
+  expect(created.headers['set-cookie']).toBeUndefined();
+  const response = await confirm(email, await codeFor(email));
   expect(response.status).toBe(200);
   const cookie = response.headers['set-cookie'] as unknown as string[];
   const call = (method: 'get' | 'post' | 'patch' | 'delete', path: string) =>
@@ -133,6 +155,140 @@ describe('access', () => {
       status: 'paid',
     });
     expect(response.status).toBe(400);
+  });
+});
+
+describe('confirming an email', () => {
+  const fresh = () => `c${++users}@example.test`;
+  const wrong = (code: string) => (code === '000000' ? '111111' : '000000');
+  const signIn = (email: string, password = PASSWORD) => auth('/sign-in/email', { email, password });
+
+  it('needs the code before the first sign-in', async () => {
+    const email = fresh();
+    await register(email);
+    const early = await signIn(email);
+    expect(early.status).toBe(403);
+    expect(early.body.code).toBe('EMAIL_NOT_VERIFIED');
+    const code = await codeFor(email);
+    expect((await confirm(email, wrong(code))).body.code).toBe('INVALID_OTP');
+    expect((await confirm(email, code)).status).toBe(200);
+    expect((await confirm(email, code)).body.code).toBe('INVALID_OTP');
+    expect((await signIn(email)).status).toBe(200);
+  });
+
+  it('stores no readable code and puts none in the link or the response', async () => {
+    const email = fresh();
+    const response = await register(email);
+    const code = await codeFor(email);
+    expect(JSON.stringify(response.body)).not.toContain(code);
+    const stored = await db.execute(sql`select value from auth_verifications where identifier like ${'%' + email}`);
+    expect(stored.rows).toHaveLength(1);
+    expect(JSON.stringify(stored.rows)).not.toContain(code);
+    const mail = outbox.findLast((m) => m.to === email)!;
+    expect(mail.html).not.toContain('http');
+    expect(mail.text).toContain(code);
+  });
+
+  it('locks a code after five wrong tries', async () => {
+    const email = fresh();
+    await register(email);
+    const code = await codeFor(email);
+    for (let i = 0; i < 5; i++) expect((await confirm(email, wrong(code))).status).toBe(400);
+    expect((await confirm(email, code)).body.code).toBe('TOO_MANY_ATTEMPTS');
+  });
+
+  it('refuses an old code', async () => {
+    const email = fresh();
+    await register(email);
+    const code = await codeFor(email);
+    await db.execute(sql`update auth_verifications set expires_at = now() - interval '1 second' where identifier like ${'%' + email}`);
+    expect((await confirm(email, code)).body.code).toBe('OTP_EXPIRED');
+  });
+
+  it('never lets a stranger keep an account opened with your address', async () => {
+    const email = fresh();
+    await register(email, 'the-strangers-password');
+    const first = await codeFor(email);
+    // You have the mailbox and your own password, but this account is not yours.
+    expect((await confirm(email, first, 'your-own-password')).body.code).toBe('INVALID_OTP');
+    // Signing up yourself replaces it.
+    const before = outbox.length;
+    await register(email, 'your-own-password');
+    const second = await codeFor(email, before);
+    expect((await confirm(email, second, 'the-strangers-password')).body.code).toBe('INVALID_OTP');
+    expect((await confirm(email, second, 'your-own-password')).status).toBe(200);
+    expect((await signIn(email, 'the-strangers-password')).status).toBe(401);
+    // Once confirmed, nobody can replace it.
+    await register(email, 'the-strangers-password');
+    expect((await signIn(email, 'your-own-password')).status).toBe(200);
+    expect((await signIn(email, 'the-strangers-password')).status).toBe(401);
+  });
+
+  it('limits codes the same way whether or not an account exists', async () => {
+    const known = fresh();
+    await signUp(known);
+    const unknown = fresh();
+    const ask = (email: string) => auth('/email-otp/request-password-reset', { email });
+    await db.delete(codeRequests);
+    const answers = [];
+    for (const email of [known, unknown]) {
+      const one = await ask(email);
+      const two = await ask(email);
+      answers.push([one.status, one.body, two.status, two.body.code]);
+    }
+    expect(answers[0]).toEqual(answers[1]);
+    expect(answers[0]).toEqual([200, { success: true }, 429, 'CODE_TOO_SOON']);
+    for (let i = 0; i < 6; i++) await db.execute(sql`update code_requests set at = at - interval '2 minutes'`).then(() => ask(known));
+    await db.execute(sql`update code_requests set at = at - interval '2 minutes'`);
+    expect((await ask(known)).body.code).toBe('TOO_MANY_CODES');
+  });
+
+  it('holds the limit against requests at the same moment', async () => {
+    const email = fresh();
+    await signUp(email);
+    await db.delete(codeRequests);
+    const all = await Promise.all(Array.from({ length: 8 }, () => auth('/email-otp/request-password-reset', { email })));
+    expect(all.filter((r) => r.status === 200)).toHaveLength(1);
+  });
+
+  it('resets a password with a code and ends other sessions', async () => {
+    const email = fresh();
+    const call = await signUp(email);
+    expect((await call('get', '/merchant')).status).toBe(200);
+    await db.delete(codeRequests);
+    const before = outbox.length;
+    await auth('/email-otp/request-password-reset', { email });
+    const otp = await codeFor(email, before);
+    const reset = (password: string, code = otp) => auth('/email-otp/reset-password', { email, otp: code, password });
+    expect((await reset('short')).status).toBe(400);
+    expect((await reset('a-brand-new-password', wrong(otp))).status).toBe(400);
+    expect((await reset('a-brand-new-password')).status).toBe(200);
+    expect((await reset('another-new-password')).status).toBe(400);
+    expect((await call('get', '/merchant')).status).toBe(401);
+    expect((await signIn(email)).status).toBe(401);
+    expect((await signIn(email, 'a-brand-new-password')).status).toBe(200);
+  });
+
+  it('has no way to sign in with only a code', async () => {
+    const email = fresh();
+    await signUp(email);
+    await db.delete(codeRequests);
+    const before = outbox.length;
+    expect((await auth('/sign-in/email-otp', { email, otp: '000000' })).status).toBe(404);
+    expect((await auth('/email-otp/send-verification-otp', { email, type: 'sign-in' })).status).toBe(400);
+    // A confirmed address gets no confirmation code at all.
+    expect((await auth('/email-otp/send-verification-otp', { email, type: 'email-verification' })).status).toBe(200);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(outbox).toHaveLength(before);
+  });
+
+  it('blocks an unconfirmed session from the app', async () => {
+    const email = fresh();
+    const call = await signUp(email);
+    await db.update(authUsers).set({ emailVerified: false }).where(eq(authUsers.email, email));
+    const response = await call('get', '/merchant');
+    expect(response.status).toBe(403);
+    expect(response.body.error.code).toBe('email_not_verified');
   });
 });
 
