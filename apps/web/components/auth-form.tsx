@@ -5,7 +5,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { useSWRConfig } from 'swr';
 import { api, ApiFailure, messageOf } from '@/lib/api';
-import { Icon, Mark } from './icon';
+import { setPending } from '@/lib/pending';
+import { AuthFrame } from './auth-frame';
+import { Icon } from './icon';
 
 /** Only ever go to a page inside the app. */
 function destination(next: string | null): string {
@@ -37,15 +39,22 @@ export function AuthForm({ mode }: { mode: 'in' | 'up' }) {
         body: up ? { name, email, password } : { email, password },
       });
       if (up) {
-        // Reports follow the shop's own days. Not worth failing sign-up over.
-        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        await api('/merchant', { method: 'PATCH', body: { timezone } }).catch(() => {});
+        setPending({ email, password, next: null });
+        router.push('/verify');
+        return;
       }
       // Drop anything cached for a previous account.
       await mutate(() => true, undefined, { revalidate: false });
-      router.replace(up ? '/app/settings?welcome=1' : destination(next));
+      router.replace(destination(next));
       router.refresh();
     } catch (failure) {
+      if (failure instanceof ApiFailure && failure.code === 'EMAIL_NOT_VERIFIED') {
+        setPending({ email, password, next: destination(next) });
+        // One may be on its way already. The next screen can send another.
+        await api('/auth/email-otp/send-verification-otp', { method: 'POST', body: { email, type: 'email-verification' } }).catch(() => {});
+        router.push('/verify');
+        return;
+      }
       setError(
         !up && failure instanceof ApiFailure && failure.status === 401
           ? 'Email or password is wrong.'
@@ -56,12 +65,7 @@ export function AuthForm({ mode }: { mode: 'in' | 'up' }) {
   }
 
   return (
-    <div className="auth">
-      <div className="left">
-        <Link className="brand" href="/">
-          <Mark />
-          CounterPay
-        </Link>
+    <AuthFrame>
         <form onSubmit={submit} noValidate>
           <h1>{up ? 'Create account' : 'Welcome back'}</h1>
           <div className="box">
@@ -91,7 +95,7 @@ export function AuthForm({ mode }: { mode: 'in' | 'up' }) {
                 </button>
               </span>
             </label>
-            {up && <span className="small muted">At least 10 characters</span>}
+            {up ? <span className="small muted">At least 10 characters</span> : <Link className="small" href="/forgot" style={{ alignSelf: 'flex-start' }}>Forgot your password?</Link>}
             {error && (
               <p role="alert" className="hint no" style={{ margin: 0 }}>
                 <Icon name="attention" size={16} />
@@ -107,8 +111,6 @@ export function AuthForm({ mode }: { mode: 'in' | 'up' }) {
             <Link href={up ? '/signin' : '/signup'}>{up ? 'Sign in' : 'Create account'}</Link>
           </p>
         </form>
-      </div>
-      <div className="art" aria-hidden="true" />
-    </div>
+    </AuthFrame>
   );
 }

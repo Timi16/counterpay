@@ -37,11 +37,14 @@ export async function api<T>(
   if (!response.ok) {
     const error = (data as Partial<ApiErrorBody> | null)?.error;
     // Better Auth puts its message at the top level.
-    const message = error?.message ?? (data as { message?: string } | null)?.message;
+    const top = data as { code?: string; message?: string } | null;
+    const message = error?.message ?? top?.message;
     throw new ApiFailure(
       response.status,
-      error?.code ?? 'request_failed',
-      message ?? 'Something went wrong. Try again.',
+      error?.code ?? top?.code ?? 'request_failed',
+      response.status === 429 && !error && !top?.code
+        ? 'Too many tries. Wait a minute and try again.'
+        : (message ?? 'Something went wrong. Try again.'),
     );
   }
   return data as T;

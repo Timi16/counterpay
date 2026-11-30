@@ -32,11 +32,13 @@ export function SignedIn({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { data, error, mutate } = useApi<Merchant>('/merchant');
   const signedOut = error?.status === 401;
+  const unconfirmed = error?.code === 'email_not_verified';
   useEffect(() => {
-    if (signedOut) router.replace(`/signin?next=${encodeURIComponent(pathname)}`);
-  }, [signedOut, router, pathname]);
+    if (unconfirmed) router.replace('/verify');
+    else if (signedOut) router.replace(`/signin?next=${encodeURIComponent(pathname)}`);
+  }, [signedOut, unconfirmed, router, pathname]);
   if (data && !signedOut) return <MerchantContext value={data}>{children}</MerchantContext>;
-  if (error && !signedOut) {
+  if (error && !signedOut && !unconfirmed) {
     return (
       <div style={{ padding: 40, maxWidth: 520, margin: '0 auto' }}>
         <Notice tone="bad" title="CounterPay could not load.">
