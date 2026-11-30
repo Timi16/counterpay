@@ -1,3 +1,4 @@
+import { codeProblem, digits } from '../lib/codes';
 import { describe, expect, it } from 'vitest';
 import { countdown, isoDay, payable, pressKey, shortAddress, units, when } from '../lib/format';
 
@@ -32,4 +33,17 @@ describe('format', () => {
     expect(countdown(-5)).toBe('0 s');
   });
   it('shortens addresses', () => expect(shortAddress('GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG')).toBe('GAC3I…OZZG'));
+});
+
+describe('codes', () => {
+  it('keeps the digits from anything pasted', () => {
+    expect(digits('042 917')).toBe('042917');
+    expect(digits('Your code: 042-917.')).toBe('042917');
+    expect(digits('0429171234')).toBe('042917');
+    expect(digits('abc')).toBe('');
+  });
+  it('says what to do', () => {
+    expect(codeProblem('OTP_EXPIRED', 'x')).toContain('Send a new one');
+    expect(codeProblem('unknown', 'Fallback')).toBe('Fallback');
+  });
 });

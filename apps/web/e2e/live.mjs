@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { SMTPServer } from 'smtp-server';
 
 const web = fileURLToPath(new URL('..', import.meta.url));
 const backend = fileURLToPath(new URL('../../backend/', import.meta.url));
@@ -35,12 +36,33 @@ const dir = await mkdtemp(join(tmpdir(), 'cp-e2e-'));
 const pg = new EmbeddedPostgres({ databaseDir: dir, port: PG, user: 'postgres', password: 'postgres', persistent: false, onLog: () => {} });
 const children = [];
 let browser;
+// A real mail server, so the test reads the code from the email as a person would.
+const inbox = [];
+const smtp = new SMTPServer({
+  authOptional: true,
+  disabledCommands: ['STARTTLS', 'AUTH'],
+  onData(stream, session, done) {
+    let text = '';
+    stream.on('data', (d) => (text += d));
+    stream.on('end', () => { inbox.push({ to: session.envelope.rcptTo[0].address, text }); done(); });
+  },
+});
+const codeFrom = async (to, after = 0) => {
+  for (let i = 0; i < 60; i++) {
+    const mail = inbox.slice(after).findLast((m) => m.to === to);
+    const code = mail && /^Subject: (\d{6}) /m.exec(mail.text)?.[1];
+    if (code) return code;
+    await sleep(250);
+  }
+  throw new Error('no email arrived');
+};
 try {
   await mkdir(shots, { recursive: true });
   await pg.initialise();
   await pg.start();
   await pg.createDatabase('e2e');
-  const env = { ...process.env, NODE_ENV: 'production', PORT: String(API), APP_URL: WEB, DATABASE_URL: `postgres://postgres:postgres@127.0.0.1:${PG}/e2e`, BETTER_AUTH_SECRET: 'e2e-secret-e2e-secret-e2e-secret-e2e', BACKEND_URL: `http://127.0.0.1:${API}` };
+  await new Promise((resolve) => smtp.listen(25250, '127.0.0.1', resolve));
+  const env = { ...process.env, NODE_ENV: 'production', PORT: String(API), APP_URL: WEB, DATABASE_URL: `postgres://postgres:postgres@127.0.0.1:${PG}/e2e`, BETTER_AUTH_SECRET: 'e2e-secret-e2e-secret-e2e-secret-e2e', BACKEND_URL: `http://127.0.0.1:${API}`, SMTP_HOST: '127.0.0.1', SMTP_PORT: '25250', SMTP_PASSWORD: '', MAIL_FROM: 'CounterPay <hello@example.test>' };
   const run = (cwd, args) => {
     const child = spawn(process.execPath, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
     child.stdout.on('data', (d) => process.env.VERBOSE && process.stdout.write(d));
@@ -108,6 +130,30 @@ try {
   check('Short passwords are refused', await sees(page, 'at least 10 characters for the password'));
   await page.getByLabel('Password').fill('a-long-test-password');
   await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForURL(/verify/);
+  check('Sign-up asks for a code', await sees(page, 'We sent a six-digit code to'));
+  check('The email is not in the address', !page.url().includes('example'));
+  const code = await codeFrom('owner@example.test');
+  await page.goto(`${WEB}/app`);
+  await page.waitForURL(/signin/);
+  check('The app stays closed until the code is entered', true);
+  await page.getByLabel('Email').fill('owner@example.test');
+  await page.getByLabel('Password').fill('a-long-test-password');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/verify/);
+  check('Signing in early leads to the code screen', true);
+  await shot(page, '01b-verify');
+  await page.getByLabel('Six-digit code').pressSequentially(code === '000000' ? '111111' : '000000');
+  check('A wrong code is refused', await sees(page, 'That code is not right'));
+  await shot(page, '01c-verify-wrong');
+  await page.reload();
+  check('After a reload it asks for the password again', await page.getByLabel('Password').isVisible());
+  await page.getByLabel('Password').fill('a-long-test-password');
+  await page.getByLabel('Six-digit code').focus();
+  await page.evaluate((text) => navigator.clipboard.writeText(text), `Your code: ${code.slice(0, 3)} ${code.slice(3)}`);
+  await page.keyboard.press('ControlOrMeta+V');
+  check('A pasted code is confirmed', await sees(page, 'You’re in.'));
+  await shot(page, '01d-verify-right');
   await page.waitForURL(/settings/);
   check('Sign-up lands on settings', await sees(page, 'One step left'));
   check("Sign-up uses the shop's timezone", (await page.getByLabel('Timezone').inputValue()) === 'Africa/Lagos');
@@ -261,7 +307,7 @@ try {
   check('A wrong receipt link shows nothing', (await stranger.goto(`${WEB}/r/not-a-token`)).status() === 404);
   await other.close();
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ['/', '/app', '/app/sales', `/app/sales/${b.code}`, '/app/attention', '/app/reports', '/app/settings', '/new', '/signin']) {
+  for (const path of ['/', '/app', '/app/sales', `/app/sales/${b.code}`, '/app/attention', '/app/reports', '/app/settings', '/new', '/signin', '/verify', '/forgot']) {
     await page.goto(WEB + path);
     await page.waitForLoadState('networkidle').catch(() => {});
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -281,6 +327,29 @@ try {
   await page.getByLabel('Password').fill('not-the-password');
   await page.getByRole('button', { name: 'Sign in' }).click();
   check('A wrong password is refused plainly', await sees(page, 'Email or password is wrong.'));
+  const mails = inbox.length;
+  await page.getByRole('link', { name: 'Forgot your password?' }).click();
+  await page.waitForURL(/forgot/);
+  await sees(page, 'email you a code');
+  await page.getByLabel('Email').fill('owner@example.test');
+  await page.getByRole('button', { name: 'Send code' }).click();
+  check('Forgot password asks for the code', await sees(page, 'Choose a new password'));
+  const resetCode = await codeFrom('owner@example.test', mails);
+  await page.getByLabel('Six-digit code').pressSequentially(resetCode);
+  await page.getByLabel('New password').fill('a-second-test-password');
+  await shot(page, '16-forgot');
+  await page.getByRole('button', { name: 'Change password' }).click();
+  await page.waitForURL(/signin/);
+  await page.getByLabel('Email').fill('owner@example.test');
+  await page.getByLabel('Password').fill('a-second-test-password');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/\/app/);
+  check('The new password works', await sees(page, 'Confirmed today'));
+  const before = inbox.length;
+  await page.goto(`${WEB}/forgot`);
+  await page.getByLabel('Email').fill('nobody@example.test');
+  await page.getByRole('button', { name: 'Send code' }).click();
+  check('An unknown address gets the same answer and no email', (await sees(page, 'Choose a new password')) && (await sleep(1500), inbox.length === before));
   await shot(page, '15-signin');
   check('No page errors', errors.length === 0, errors.join(' | ').slice(0, 400));
 } catch (error) {
@@ -291,6 +360,7 @@ try {
   await browser?.close();
   for (const c of children) c.kill('SIGTERM');
   await sleep(1500);
+  smtp.close();
   await pg.stop().catch(() => {});
   await rm(dir, { recursive: true, force: true });
 }

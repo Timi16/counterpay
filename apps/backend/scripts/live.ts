@@ -48,6 +48,8 @@ interface Result {
   txHash?: string;
 }
 const results: Result[] = [];
+/** Everything the processes print. In development the API prints email codes. */
+let printed = '';
 
 async function main() {
   await mkdir(evidence, { recursive: true });
@@ -72,6 +74,8 @@ async function main() {
       DATABASE_URL: `postgres://postgres:postgres@127.0.0.1:${PG_PORT}/live`,
       BETTER_AUTH_SECRET: 'live-test-secret-live-test-secret-live',
       APP_URL: ORIGIN,
+      SMTP_HOST: 'smtp.resend.com',
+      SMTP_PASSWORD: '',
       NO_COLOR: '1',
     };
     const start = (file: string, name: string) => {
@@ -81,6 +85,7 @@ async function main() {
       });
       const out = createWriteStream(join(evidence, `${name}.log`), { flags: 'a' });
       child.stdout.pipe(out);
+      child.stdout.on('data', (data) => (printed += String(data)));
       child.stderr.pipe(out);
       children.add(child);
       return child;
@@ -145,7 +150,15 @@ async function scenarios(stopWorker: () => Promise<() => void>) {
     }),
   });
   if (!signUp.ok) throw new Error(`Sign-up failed: ${await signUp.text()}`);
-  const cookie = signUp.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+  let code = '';
+  await until('email code', async () => (code = /(\d{6}) is your CounterPay code/.exec(printed)?.[1] ?? '') !== '');
+  const confirmed = await fetch(`${API}/auth/email-otp/verify-email`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', origin: ORIGIN },
+    body: JSON.stringify({ email: 'merchant@example.test', password: 'demo-password-123', otp: code }),
+  });
+  if (!confirmed.ok) throw new Error(`Confirming failed: ${await confirmed.text()}`);
+  const cookie = confirmed.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
   const api = async <T = any>(method: string, path: string, body?: unknown): Promise<T> => {
     const response = await fetch(`${API}${path}`, {
       method,
