@@ -95,6 +95,17 @@ export const authVerifications = pgTable(
   (t) => [index('auth_verifications_identifier_idx').on(t.identifier)],
 );
 
+/** When codes were asked for, by a hash of the address, to limit how often. */
+export const codeRequests = pgTable(
+  'code_requests',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    addressHash: text('address_hash').notNull(),
+    at: at('at').notNull().defaultNow(),
+  },
+  (t) => [index('code_requests_idx').on(t.addressHash, t.at)],
+);
+
 // ---- Merchants ----
 
 export const merchants = pgTable('merchants', {

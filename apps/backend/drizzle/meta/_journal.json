@@ -15,6 +15,13 @@
       "when": 1795991089384,
       "tag": "0001_review_and_asset_code",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795996944722,
+      "tag": "0002_code_requests",
+      "breakpoints": true
     }
   ]
 }
