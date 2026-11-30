@@ -1,0 +1,614 @@
+[
+  {
+    "saleCode": "CP-8TASAH",
+    "id": "2a9d000f-d810-4c24-8e05-a998a9b3ac17",
+    "txHash": "92a906675eb54a1dbfec4c3baf8ce3d212e0cbe0bb29ed8570bf4163276b619d",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/92a906675eb54a1dbfec4c3baf8ce3d212e0cbe0bb29ed8570bf4163276b619d",
+    "verdict": "LATE",
+    "amount": "1.00",
+    "asset": "USDC",
+    "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": "muxed",
+    "referenceValue": "3686945778353694525",
+    "ledger": 5991443,
+    "ledgerClosedAt": "2026-11-29T19:34:20.000Z",
+    "source": "rpc",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "asset",
+        "label": "Asset is the requested USDC",
+        "actual": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        "passed": true,
+        "expected": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "3686945778353694525",
+        "passed": true,
+        "expected": "3686945778353694525"
+      },
+      {
+        "id": "recipient",
+        "label": "Paid to the sale address",
+        "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+        "passed": true,
+        "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+      },
+      {
+        "id": "hash_unused",
+        "label": "Transaction has not settled a sale",
+        "passed": true
+      },
+      {
+        "id": "not_paid",
+        "label": "Sale is not already paid",
+        "passed": true
+      },
+      {
+        "id": "before_expiry",
+        "label": "Closed before expiry",
+        "actual": "2026-11-29T19:34:20.000Z",
+        "passed": false,
+        "expected": "2026-11-29T19:34:08.867Z"
+      },
+      {
+        "id": "sale_open",
+        "label": "Sale is open",
+        "actual": "expired",
+        "passed": false,
+        "expected": "pending"
+      },
+      {
+        "id": "after_creation",
+        "label": "Closed after the sale was created",
+        "actual": "2026-11-29T19:34:20.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:32:08.867Z"
+      },
+      {
+        "id": "amount",
+        "label": "Amount covers the sale",
+        "actual": "10000000",
+        "passed": true,
+        "expected": "10000000"
+      }
+    ]
+  },
+  {
+    "saleCode": "CP-9C8FNP",
+    "id": "050fa635-41fb-4870-9302-866d39223d0b",
+    "txHash": "47f81c19a693cc97cb3111e6a12029ba26835b70d170e6b2eebb8942fc7b68d0",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/47f81c19a693cc97cb3111e6a12029ba26835b70d170e6b2eebb8942fc7b68d0",
+    "verdict": "UNDERPAID",
+    "amount": "0.50",
+    "asset": "USDC",
+    "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": "muxed",
+    "referenceValue": "2141734448467569882",
+    "ledger": 5991418,
+    "ledgerClosedAt": "2026-11-29T19:32:15.000Z",
+    "source": "rpc",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "asset",
+        "label": "Asset is the requested USDC",
+        "actual": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        "passed": true,
+        "expected": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "2141734448467569882",
+        "passed": true,
+        "expected": "2141734448467569882"
+      },
+      {
+        "id": "recipient",
+        "label": "Paid to the sale address",
+        "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+        "passed": true,
+        "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+      },
+      {
+        "id": "hash_unused",
+        "label": "Transaction has not settled a sale",
+        "passed": true
+      },
+      {
+        "id": "not_paid",
+        "label": "Sale is not already paid",
+        "passed": true
+      },
+      {
+        "id": "before_expiry",
+        "label": "Closed before expiry",
+        "actual": "2026-11-29T19:32:15.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:34:09.477Z"
+      },
+      {
+        "id": "sale_open",
+        "label": "Sale is open",
+        "actual": "pending",
+        "passed": true,
+        "expected": "pending"
+      },
+      {
+        "id": "after_creation",
+        "label": "Closed after the sale was created",
+        "actual": "2026-11-29T19:32:15.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:32:09.477Z"
+      },
+      {
+        "id": "amount",
+        "label": "Amount covers the sale",
+        "actual": "5000000",
+        "passed": false,
+        "expected": "10000000"
+      }
+    ]
+  },
+  {
+    "saleCode": null,
+    "id": "5df08d26-e48c-44d0-883e-80cac889f8e3",
+    "txHash": "f061223b98e442b2c387e6270d001b5e685f2dd06784e1510f5820f5b259eb15",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f061223b98e442b2c387e6270d001b5e685f2dd06784e1510f5820f5b259eb15",
+    "verdict": "UNMATCHED",
+    "amount": "1.75",
+    "asset": "USDC",
+    "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": null,
+    "referenceValue": null,
+    "ledger": 5991416,
+    "ledgerClosedAt": "2026-11-29T19:32:05.000Z",
+    "source": "rpc",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "no sale",
+        "passed": false,
+        "expected": "one sale"
+      }
+    ]
+  },
+  {
+    "saleCode": "CP-T551NV",
+    "id": "8410d0b3-ba67-4ef7-9069-9652f4abf6fe",
+    "txHash": "84235f54e694439dffaaf66283604eb0b1890091b083e50594611950b454dd51",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/84235f54e694439dffaaf66283604eb0b1890091b083e50594611950b454dd51",
+    "verdict": "WRONG_ASSET",
+    "amount": "4.00",
+    "asset": "other",
+    "assetContract": "CD7YVIOCRWAP7PJUPBARE7PLDVP33VHCYYHBXQ7MTL3WVPZF7I4C3NM5",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": "muxed",
+    "referenceValue": "5467657967973386556",
+    "ledger": 5991409,
+    "ledgerClosedAt": "2026-11-29T19:31:30.000Z",
+    "source": "horizon_diagnostic",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "asset",
+        "label": "Asset is the requested USDC",
+        "actual": "CD7YVIOCRWAP7PJUPBARE7PLDVP33VHCYYHBXQ7MTL3WVPZF7I4C3NM5",
+        "passed": false,
+        "expected": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "5467657967973386556",
+        "passed": true,
+        "expected": "5467657967973386556"
+      },
+      {
+        "id": "recipient",
+        "label": "Paid to the sale address",
+        "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+        "passed": true,
+        "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+      },
+      {
+        "id": "hash_unused",
+        "label": "Transaction has not settled a sale",
+        "passed": true
+      },
+      {
+        "id": "not_paid",
+        "label": "Sale is not already paid",
+        "passed": true
+      },
+      {
+        "id": "before_expiry",
+        "label": "Closed before expiry",
+        "actual": "2026-11-29T19:31:30.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:46:15.152Z"
+      },
+      {
+        "id": "sale_open",
+        "label": "Sale is open",
+        "actual": "pending",
+        "passed": true,
+        "expected": "pending"
+      },
+      {
+        "id": "after_creation",
+        "label": "Closed after the sale was created",
+        "actual": "2026-11-29T19:31:30.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:31:15.152Z"
+      },
+      {
+        "id": "amount",
+        "label": "Amount covers the sale",
+        "actual": "40000000",
+        "passed": true,
+        "expected": "40000000"
+      }
+    ]
+  },
+  {
+    "saleCode": "CP-T551NV",
+    "id": "9803ba38-b342-46e2-8926-f5f19601e676",
+    "txHash": "931eccab6a4e28931e7d1e2312e3920c29633cf89083c8b93c4ce1624d064ae3",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/931eccab6a4e28931e7d1e2312e3920c29633cf89083c8b93c4ce1624d064ae3",
+    "verdict": "WRONG_ASSET",
+    "amount": "4.00",
+    "asset": "other",
+    "assetContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": "muxed",
+    "referenceValue": "5467657967973386556",
+    "ledger": 5991408,
+    "ledgerClosedAt": "2026-11-29T19:31:25.000Z",
+    "source": "horizon_diagnostic",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "asset",
+        "label": "Asset is the requested USDC",
+        "actual": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "passed": false,
+        "expected": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "5467657967973386556",
+        "passed": true,
+        "expected": "5467657967973386556"
+      },
+      {
+        "id": "recipient",
+        "label": "Paid to the sale address",
+        "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+        "passed": true,
+        "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+      },
+      {
+        "id": "hash_unused",
+        "label": "Transaction has not settled a sale",
+        "passed": true
+      },
+      {
+        "id": "not_paid",
+        "label": "Sale is not already paid",
+        "passed": true
+      },
+      {
+        "id": "before_expiry",
+        "label": "Closed before expiry",
+        "actual": "2026-11-29T19:31:25.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:46:15.152Z"
+      },
+      {
+        "id": "sale_open",
+        "label": "Sale is open",
+        "actual": "pending",
+        "passed": true,
+        "expected": "pending"
+      },
+      {
+        "id": "after_creation",
+        "label": "Closed after the sale was created",
+        "actual": "2026-11-29T19:31:25.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:31:15.152Z"
+      },
+      {
+        "id": "amount",
+        "label": "Amount covers the sale",
+        "actual": "40000000",
+        "passed": true,
+        "expected": "40000000"
+      }
+    ]
+  },
+  {
+    "saleCode": "CP-T551NV",
+    "id": "a9e0d05b-c293-4de1-bc38-0f0b7c1984ec",
+    "txHash": "dd2b4ef7255dffaa77b1702cca9ddb49faf5bfae9ea289ad0cb854224f52fcf0",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/dd2b4ef7255dffaa77b1702cca9ddb49faf5bfae9ea289ad0cb854224f52fcf0",
+    "verdict": "UNDERPAID",
+    "amount": "3.9999999",
+    "asset": "USDC",
+    "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": "muxed",
+    "referenceValue": "5467657967973386556",
+    "ledger": 5991407,
+    "ledgerClosedAt": "2026-11-29T19:31:20.000Z",
+    "source": "rpc",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "asset",
+        "label": "Asset is the requested USDC",
+        "actual": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        "passed": true,
+        "expected": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "5467657967973386556",
+        "passed": true,
+        "expected": "5467657967973386556"
+      },
+      {
+        "id": "recipient",
+        "label": "Paid to the sale address",
+        "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+        "passed": true,
+        "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+      },
+      {
+        "id": "hash_unused",
+        "label": "Transaction has not settled a sale",
+        "passed": true
+      },
+      {
+        "id": "not_paid",
+        "label": "Sale is not already paid",
+        "passed": true
+      },
+      {
+        "id": "before_expiry",
+        "label": "Closed before expiry",
+        "actual": "2026-11-29T19:31:20.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:46:15.152Z"
+      },
+      {
+        "id": "sale_open",
+        "label": "Sale is open",
+        "actual": "pending",
+        "passed": true,
+        "expected": "pending"
+      },
+      {
+        "id": "after_creation",
+        "label": "Closed after the sale was created",
+        "actual": "2026-11-29T19:31:20.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:31:15.152Z"
+      },
+      {
+        "id": "amount",
+        "label": "Amount covers the sale",
+        "actual": "39999999",
+        "passed": false,
+        "expected": "40000000"
+      }
+    ]
+  },
+  {
+    "saleCode": "CP-4ZH0JQ",
+    "id": "2c1e974c-f8ec-4a31-b688-fc1af448b5d2",
+    "txHash": "af57147e92e4d8870d151dbd8317f1422aa288fd001662201ddc7f2cbacc7c68",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/af57147e92e4d8870d151dbd8317f1422aa288fd001662201ddc7f2cbacc7c68",
+    "verdict": "DUPLICATE",
+    "amount": "5.00",
+    "asset": "USDC",
+    "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": "muxed",
+    "referenceValue": "2653768790816840295",
+    "ledger": 5991404,
+    "ledgerClosedAt": "2026-11-29T19:31:05.000Z",
+    "source": "rpc",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "asset",
+        "label": "Asset is the requested USDC",
+        "actual": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        "passed": true,
+        "expected": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "2653768790816840295",
+        "passed": true,
+        "expected": "2653768790816840295"
+      },
+      {
+        "id": "recipient",
+        "label": "Paid to the sale address",
+        "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+        "passed": true,
+        "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+      },
+      {
+        "id": "hash_unused",
+        "label": "Transaction has not settled a sale",
+        "passed": true
+      },
+      {
+        "id": "not_paid",
+        "label": "Sale is not already paid",
+        "passed": false
+      },
+      {
+        "id": "before_expiry",
+        "label": "Closed before expiry",
+        "actual": "2026-11-29T19:31:05.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:44:27.946Z"
+      },
+      {
+        "id": "sale_open",
+        "label": "Sale is open",
+        "actual": "paid",
+        "passed": false,
+        "expected": "pending"
+      },
+      {
+        "id": "after_creation",
+        "label": "Closed after the sale was created",
+        "actual": "2026-11-29T19:31:05.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:29:27.946Z"
+      },
+      {
+        "id": "amount",
+        "label": "Amount covers the sale",
+        "actual": "50000000",
+        "passed": true,
+        "expected": "50000000"
+      }
+    ]
+  },
+  {
+    "saleCode": "CP-CZED1J",
+    "id": "d5ff270c-413a-47f5-90af-1de9dcf77a54",
+    "txHash": "68fa3e84a5941ae836e9cf33d601cc45db3f8a33015f3786d84773ad2f20417e",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/68fa3e84a5941ae836e9cf33d601cc45db3f8a33015f3786d84773ad2f20417e",
+    "verdict": "VALID_OVERPAID",
+    "amount": "1.40",
+    "asset": "USDC",
+    "assetContract": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "from": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+    "to": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+    "referenceSource": "muxed",
+    "referenceValue": "4165496912036035748",
+    "ledger": 5991395,
+    "ledgerClosedAt": "2026-11-29T19:30:20.000Z",
+    "source": "rpc",
+    "checks": [
+      {
+        "id": "status",
+        "label": "Transaction succeeded",
+        "passed": true
+      },
+      {
+        "id": "asset",
+        "label": "Asset is the requested USDC",
+        "actual": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+        "passed": true,
+        "expected": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      {
+        "id": "reference",
+        "label": "Reference names exactly one sale",
+        "actual": "4165496912036035748",
+        "passed": true,
+        "expected": "4165496912036035748"
+      },
+      {
+        "id": "recipient",
+        "label": "Paid to the sale address",
+        "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+        "passed": true,
+        "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+      },
+      {
+        "id": "hash_unused",
+        "label": "Transaction has not settled a sale",
+        "passed": true
+      },
+      {
+        "id": "not_paid",
+        "label": "Sale is not already paid",
+        "passed": true
+      },
+      {
+        "id": "before_expiry",
+        "label": "Closed before expiry",
+        "actual": "2026-11-29T19:30:20.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:45:15.398Z"
+      },
+      {
+        "id": "sale_open",
+        "label": "Sale is open",
+        "actual": "pending",
+        "passed": true,
+        "expected": "pending"
+      },
+      {
+        "id": "after_creation",
+        "label": "Closed after the sale was created",
+        "actual": "2026-11-29T19:30:20.000Z",
+        "passed": true,
+        "expected": "2026-11-29T19:30:15.398Z"
+      },
+      {
+        "id": "amount",
+        "label": "Amount covers the sale",
+        "actual": "14000000",
+        "passed": true,
+        "expected": "10000000"
+      }
+    ]
+  }
+]

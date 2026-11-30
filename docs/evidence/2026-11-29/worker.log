@@ -1,0 +1,27 @@
+[Nest] 44678  - 11/29/2026, 8:28:55 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 44678  - 11/29/2026, 8:28:55 PM     LOG [InstanceLoader] ConfigModule dependencies initialized
+[Nest] 44678  - 11/29/2026, 8:28:55 PM     LOG [InstanceLoader] StellarModule dependencies initialized
+[Nest] 44678  - 11/29/2026, 8:28:55 PM     LOG [InstanceLoader] DatabaseModule dependencies initialized
+[Nest] 44678  - 11/29/2026, 8:28:55 PM     LOG [InstanceLoader] WorkerModule dependencies initialized
+[Nest] 44678  - 11/29/2026, 8:28:57 PM     LOG [JobRunner] Worker started
+[Nest] 44678  - 11/29/2026, 8:29:33 PM     LOG [VerifierService] 26cda0d67236f9d7e1d5b73d3e1ecc6a4544caea7eeb87891a7ea1f975c74eb6 → VALID
+[Nest] 44678  - 11/29/2026, 8:29:42 PM     LOG [VerifierService] fec22ea86b546c3a67bfa3c562cb83918aca2cd727015e7b41ae2b8f075c4cbd → VALID
+[Nest] 44678  - 11/29/2026, 8:29:52 PM     LOG [VerifierService] 4f8b827e3510092d5fec89748084ba4852a257abfb68c0961a20d2ac747ebe49 → VALID
+[Nest] 44678  - 11/29/2026, 8:30:03 PM     LOG [VerifierService] a4610bcad17a3181f844d15134e225e7634b3f78d98d3ac33eaabd1f96582d0b → VALID
+[Nest] 44678  - 11/29/2026, 8:30:12 PM     LOG [VerifierService] 84749488b574959b81344557650a8230fc49b708027b7adf68b429ffa6e3467e → VALID
+[Nest] 44678  - 11/29/2026, 8:30:24 PM     LOG [VerifierService] 68fa3e84a5941ae836e9cf33d601cc45db3f8a33015f3786d84773ad2f20417e → VALID_OVERPAID
+[Nest] 44739  - 11/29/2026, 8:30:57 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 44739  - 11/29/2026, 8:30:57 PM     LOG [InstanceLoader] ConfigModule dependencies initialized
+[Nest] 44739  - 11/29/2026, 8:30:57 PM     LOG [InstanceLoader] StellarModule dependencies initialized
+[Nest] 44739  - 11/29/2026, 8:30:57 PM     LOG [InstanceLoader] DatabaseModule dependencies initialized
+[Nest] 44739  - 11/29/2026, 8:30:57 PM     LOG [InstanceLoader] WorkerModule dependencies initialized
+[Nest] 44739  - 11/29/2026, 8:30:57 PM     LOG [JobRunner] Worker started
+[Nest] 44739  - 11/29/2026, 8:30:59 PM     LOG [VerifierService] 43d782342b29c00ee52c84ec89f1ba3349c5d305511fbb021188aaa6f042683a → VALID
+[Nest] 44739  - 11/29/2026, 8:31:09 PM     LOG [VerifierService] af57147e92e4d8870d151dbd8317f1422aa288fd001662201ddc7f2cbacc7c68 → DUPLICATE
+[Nest] 44739  - 11/29/2026, 8:31:22 PM     LOG [VerifierService] dd2b4ef7255dffaa77b1702cca9ddb49faf5bfae9ea289ad0cb854224f52fcf0 → UNDERPAID
+[Nest] 44739  - 11/29/2026, 8:31:57 PM     LOG [VerifierService] 22646f7d25e1f1acfd21d4039d21e9c20fe5ba0cf1400c1d8b64da5a8a161e58 → VALID
+[Nest] 44739  - 11/29/2026, 8:32:07 PM     LOG [VerifierService] f061223b98e442b2c387e6270d001b5e685f2dd06784e1510f5820f5b259eb15 → UNMATCHED
+[Nest] 44739  - 11/29/2026, 8:32:16 PM     LOG [VerifierService] 47f81c19a693cc97cb3111e6a12029ba26835b70d170e6b2eebb8942fc7b68d0 → UNDERPAID
+[Nest] 44739  - 11/29/2026, 8:34:13 PM     LOG [ExpirerService] CP-8TASAH → expired
+[Nest] 44739  - 11/29/2026, 8:34:13 PM     LOG [ExpirerService] CP-9C8FNP → failed
+[Nest] 44739  - 11/29/2026, 8:34:21 PM     LOG [VerifierService] 92a906675eb54a1dbfec4c3baf8ce3d212e0cbe0bb29ed8570bf4163276b619d → LATE

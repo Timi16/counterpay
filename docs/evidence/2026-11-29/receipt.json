@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "ledger": 5991385,
+  "paidAt": "2026-11-29T19:29:30.000Z",
+  "sender": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+  "txHash": "26cda0d67236f9d7e1d5b73d3e1ecc6a4544caea7eeb87891a7ea1f975c74eb6",
+  "network": "testnet",
+  "surplus": "0.00",
+  "saleCode": "CP-4ZH0JQ",
+  "assetCode": "USDC",
+  "recipient": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+  "assetIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  "description": "Lunch",
+  "businessName": "CounterPay Demo Shop",
+  "receiptNumber": "RCT-4ZH0JQ",
+  "amountReceived": "5.00",
+  "amountRequested": "5.00",
+  "paymentReference": "2653768790816840295",
+  "merchantReference": "Table 4",
+  "issuedAt": "2026-11-29T19:29:33.763Z",
+  "explorerUrl": "https://stellar.expert/explorer/testnet/tx/26cda0d67236f9d7e1d5b73d3e1ecc6a4544caea7eeb87891a7ea1f975c74eb6",
+  "shareUrl": "http://localhost:3000/r/_5w_aHj0zaZhe_bBWMDmcg"
+}

@@ -1,0 +1,45 @@
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] ConfigModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] ThrottlerModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] StellarModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] ApiModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] DatabaseModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] HealthModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] AuthModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] MerchantsModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] CheckoutModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] PaymentsModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] ReceiptsModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] ReportsModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] ReconciliationModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [InstanceLoader] SalesModule dependencies initialized
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] MerchantsController {/api/merchant}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/merchant, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/merchant, PATCH} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/merchant/addresses/challenge, POST} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/merchant/addresses/prove, POST} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] SalesController {/api/sales}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/sales, POST} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/sales, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/sales/:saleCode, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/sales/:saleCode/cancel, POST} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] CheckoutController {/api/checkout/:token}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/checkout/:token, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/checkout/:token/qr.svg, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/checkout/:token/transaction, POST} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] PaymentsController {/api/payments}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/payments/needs-attention, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] ReceiptsController {/api/receipts/:token}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/receipts/:token, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/receipts/:token/pdf, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] ReportsController {/api/reports}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/reports/summary, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/reports/daily, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/reports/sales.csv, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/reports/reconciliation, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] ReconciliationController {/api/reconciliation}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/reconciliation/run, POST} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/reconciliation/sales/:saleCode, POST} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RoutesResolver] HealthController {/api/health}:
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [RouterExplorer] Mapped {/api/health, GET} route
+[Nest] 44677  - 11/29/2026, 8:28:57 PM     LOG [NestApplication] Nest application successfully started

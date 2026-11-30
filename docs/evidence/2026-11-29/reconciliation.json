@@ -1,0 +1,82 @@
+[
+  {
+    "saleCode": "CP-T551NV",
+    "amountRequested": "4.00",
+    "amountReceived": "4.00",
+    "paidAt": "2026-11-29T19:31:55.000Z",
+    "txHash": "22646f7d25e1f1acfd21d4039d21e9c20fe5ba0cf1400c1d8b64da5a8a161e58",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:34:24.556Z"
+  },
+  {
+    "saleCode": "CP-7QTXH6",
+    "amountRequested": "1.25",
+    "amountReceived": "1.25",
+    "paidAt": "2026-11-29T19:30:45.000Z",
+    "txHash": "43d782342b29c00ee52c84ec89f1ba3349c5d305511fbb021188aaa6f042683a",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:34:24.817Z"
+  },
+  {
+    "saleCode": "CP-CZED1J",
+    "amountRequested": "1.00",
+    "amountReceived": "1.40",
+    "paidAt": "2026-11-29T19:30:20.000Z",
+    "txHash": "68fa3e84a5941ae836e9cf33d601cc45db3f8a33015f3786d84773ad2f20417e",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:30:59.600Z"
+  },
+  {
+    "saleCode": "CP-6WMN81",
+    "amountRequested": "1.00",
+    "amountReceived": "1.00",
+    "paidAt": "2026-11-29T19:30:10.000Z",
+    "txHash": "84749488b574959b81344557650a8230fc49b708027b7adf68b429ffa6e3467e",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:31:00.406Z"
+  },
+  {
+    "saleCode": "CP-WPMH6N",
+    "amountRequested": "1.10",
+    "amountReceived": "1.10",
+    "paidAt": "2026-11-29T19:30:00.000Z",
+    "txHash": "a4610bcad17a3181f844d15134e225e7634b3f78d98d3ac33eaabd1f96582d0b",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:31:01.038Z"
+  },
+  {
+    "saleCode": "CP-12WT1C",
+    "amountRequested": "2.25",
+    "amountReceived": "2.25",
+    "paidAt": "2026-11-29T19:29:50.000Z",
+    "txHash": "4f8b827e3510092d5fec89748084ba4852a257abfb68c0961a20d2ac747ebe49",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:31:01.407Z"
+  },
+  {
+    "saleCode": "CP-B6DHEY",
+    "amountRequested": "3.50",
+    "amountReceived": "3.50",
+    "paidAt": "2026-11-29T19:29:40.000Z",
+    "txHash": "fec22ea86b546c3a67bfa3c562cb83918aca2cd727015e7b41ae2b8f075c4cbd",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:31:01.684Z"
+  },
+  {
+    "saleCode": "CP-4ZH0JQ",
+    "amountRequested": "5.00",
+    "amountReceived": "5.00",
+    "paidAt": "2026-11-29T19:29:30.000Z",
+    "txHash": "26cda0d67236f9d7e1d5b73d3e1ecc6a4544caea7eeb87891a7ea1f975c74eb6",
+    "result": "matched",
+    "differences": [],
+    "checkedAt": "2026-11-29T19:31:02.003Z"
+  }
+]

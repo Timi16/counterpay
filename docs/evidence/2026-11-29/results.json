@@ -1,0 +1,227 @@
+{
+  "runAt": "2026-11-29T19:34:24.847Z",
+  "merchant": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+  "customer": "GBXXR3BRYKZKL5UKAH7NNBKLW2DJK3VUHERQMTP5V357465XTNU3WOHN",
+  "results": [
+    {
+      "scenario": "Receiving account without a USDC trustline is refused",
+      "passed": true,
+      "expected": "receiver_no_trustline",
+      "actual": "receiver_no_trustline"
+    },
+    {
+      "scenario": "Receiving account with a trustline is accepted",
+      "passed": true,
+      "expected": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG",
+      "actual": "GAC3I7WPJF7P7UFFPNDKHGARLE4X7LJZ4YLZIEYUGKJ4JOKWYATAOZZG"
+    },
+    {
+      "scenario": "Success 1: payment to the M-address",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-4ZH0JQ",
+      "txHash": "26cda0d67236f9d7e1d5b73d3e1ecc6a4544caea7eeb87891a7ea1f975c74eb6"
+    },
+    {
+      "scenario": "Success 2: SEP-7 style, MEMO_ID",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-B6DHEY",
+      "txHash": "fec22ea86b546c3a67bfa3c562cb83918aca2cd727015e7b41ae2b8f075c4cbd"
+    },
+    {
+      "scenario": "Success 3: wallet transaction built by CounterPay",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-12WT1C",
+      "txHash": "4f8b827e3510092d5fec89748084ba4852a257abfb68c0961a20d2ac747ebe49"
+    },
+    {
+      "scenario": "Success 4: fee paid by someone else (fee bump)",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-WPMH6N",
+      "txHash": "a4610bcad17a3181f844d15134e225e7634b3f78d98d3ac33eaabd1f96582d0b"
+    },
+    {
+      "scenario": "Success 5: customer pays XLM, merchant receives USDC",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-6WMN81",
+      "txHash": "84749488b574959b81344557650a8230fc49b708027b7adf68b429ffa6e3467e"
+    },
+    {
+      "scenario": "Overpaid sale is Paid with a surplus",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-CZED1J",
+      "txHash": "68fa3e84a5941ae836e9cf33d601cc45db3f8a33015f3786d84773ad2f20417e"
+    },
+    {
+      "scenario": "Surplus is recorded",
+      "passed": true,
+      "expected": "0.40",
+      "actual": "0.40",
+      "saleCode": "CP-CZED1J"
+    },
+    {
+      "scenario": "Nothing settles while the worker is down",
+      "passed": true,
+      "expected": "pending",
+      "actual": "pending",
+      "saleCode": "CP-7QTXH6",
+      "txHash": "43d782342b29c00ee52c84ec89f1ba3349c5d305511fbb021188aaa6f042683a"
+    },
+    {
+      "scenario": "Payment settles after the worker restarts",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-7QTXH6",
+      "txHash": "43d782342b29c00ee52c84ec89f1ba3349c5d305511fbb021188aaa6f042683a"
+    },
+    {
+      "scenario": "Second payment on a paid sale",
+      "passed": true,
+      "expected": "DUPLICATE",
+      "actual": "DUPLICATE",
+      "saleCode": "CP-4ZH0JQ",
+      "txHash": "af57147e92e4d8870d151dbd8317f1422aa288fd001662201ddc7f2cbacc7c68"
+    },
+    {
+      "scenario": "Underpaid by the smallest unit",
+      "passed": true,
+      "expected": "UNDERPAID",
+      "actual": "UNDERPAID",
+      "saleCode": "CP-T551NV",
+      "txHash": "dd2b4ef7255dffaa77b1702cca9ddb49faf5bfae9ea289ad0cb854224f52fcf0"
+    },
+    {
+      "scenario": "XLM instead of USDC",
+      "passed": true,
+      "expected": "WRONG_ASSET",
+      "actual": "WRONG_ASSET",
+      "saleCode": "CP-T551NV",
+      "txHash": "931eccab6a4e28931e7d1e2312e3920c29633cf89083c8b93c4ce1624d064ae3"
+    },
+    {
+      "scenario": "Counterfeit USDC",
+      "passed": true,
+      "expected": "WRONG_ASSET",
+      "actual": "WRONG_ASSET",
+      "saleCode": "CP-T551NV",
+      "txHash": "84235f54e694439dffaaf66283604eb0b1890091b083e50594611950b454dd51"
+    },
+    {
+      "scenario": "Failed transaction",
+      "passed": true,
+      "expected": "TX_FAILED",
+      "actual": "TX_FAILED",
+      "saleCode": "CP-T551NV",
+      "txHash": "931d8cef26bfa749d497bc7f6480ba39f96e6f6e71f7a9834d1825c46686c3f3"
+    },
+    {
+      "scenario": "Sale stays open after bad attempts",
+      "passed": true,
+      "expected": "pending",
+      "actual": "pending",
+      "saleCode": "CP-T551NV"
+    },
+    {
+      "scenario": "Correct retry is accepted",
+      "passed": true,
+      "expected": "paid",
+      "actual": "paid",
+      "saleCode": "CP-T551NV",
+      "txHash": "22646f7d25e1f1acfd21d4039d21e9c20fe5ba0cf1400c1d8b64da5a8a161e58"
+    },
+    {
+      "scenario": "Right amount and address but no reference",
+      "passed": true,
+      "expected": "UNMATCHED",
+      "actual": "UNMATCHED",
+      "saleCode": "CP-TDPJ65",
+      "txHash": "f061223b98e442b2c387e6270d001b5e685f2dd06784e1510f5820f5b259eb15"
+    },
+    {
+      "scenario": "Its sale is not paid",
+      "passed": true,
+      "expected": "pending",
+      "actual": "pending",
+      "saleCode": "CP-TDPJ65"
+    },
+    {
+      "scenario": "Unpaid sale expires",
+      "passed": true,
+      "expected": "expired",
+      "actual": "expired",
+      "saleCode": "CP-8TASAH"
+    },
+    {
+      "scenario": "Sale with a bad attempt ends as failed",
+      "passed": true,
+      "expected": "failed",
+      "actual": "failed",
+      "saleCode": "CP-9C8FNP",
+      "txHash": "47f81c19a693cc97cb3111e6a12029ba26835b70d170e6b2eebb8942fc7b68d0"
+    },
+    {
+      "scenario": "Payment after expiry",
+      "passed": true,
+      "expected": "LATE",
+      "actual": "LATE",
+      "saleCode": "CP-8TASAH",
+      "txHash": "92a906675eb54a1dbfec4c3baf8ce3d212e0cbe0bb29ed8570bf4163276b619d"
+    },
+    {
+      "scenario": "Expired sale stays expired",
+      "passed": true,
+      "expected": "expired",
+      "actual": "expired",
+      "saleCode": "CP-8TASAH"
+    },
+    {
+      "scenario": "Receipt carries the right transaction",
+      "passed": true,
+      "expected": "26cda0d67236f9d7e1d5b73d3e1ecc6a4544caea7eeb87891a7ea1f975c74eb6",
+      "actual": "26cda0d67236f9d7e1d5b73d3e1ecc6a4544caea7eeb87891a7ea1f975c74eb6",
+      "saleCode": "CP-4ZH0JQ"
+    },
+    {
+      "scenario": "Confirmed volume counts verified sales only",
+      "passed": true,
+      "expected": "19.10",
+      "actual": "19.10"
+    },
+    {
+      "scenario": "Confirmed count",
+      "passed": true,
+      "expected": "8",
+      "actual": "8"
+    },
+    {
+      "scenario": "Daily summary agrees",
+      "passed": true,
+      "expected": "19.10",
+      "actual": "19.10"
+    },
+    {
+      "scenario": "CSV confirmed amounts add up",
+      "passed": true,
+      "expected": "19.10",
+      "actual": "19.10"
+    },
+    {
+      "scenario": "Every paid sale matches Horizon",
+      "passed": true,
+      "expected": "8 matched",
+      "actual": "8 matched"
+    }
+  ]
+}

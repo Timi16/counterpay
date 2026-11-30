@@ -1,0 +1,27 @@
+{
+  "status": 200,
+  "from": "2026-11-29",
+  "to": "2026-11-29",
+  "timezone": "UTC",
+  "days": [
+    {
+      "date": "2026-11-29",
+      "confirmedCount": 8,
+      "confirmedVolume": "19.10",
+      "average": "2.3875",
+      "surplus": "0.40",
+      "firstPaymentAt": "2026-11-29T19:29:30.000Z",
+      "lastPaymentAt": "2026-11-29T19:31:55.000Z",
+      "salesCreatedByStatus": {
+        "pending": 1,
+        "paid": 8,
+        "expired": 1,
+        "failed": 1,
+        "cancelled": 1
+      }
+    }
+  ],
+  "confirmedCount": 8,
+  "confirmedVolume": "19.10",
+  "surplus": "0.40"
+}

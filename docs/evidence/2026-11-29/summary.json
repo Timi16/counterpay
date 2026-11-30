@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "from": "2026-11-29",
+  "to": "2026-11-29",
+  "timezone": "UTC",
+  "confirmedCount": 8,
+  "confirmedVolume": "19.10",
+  "surplus": "0.40",
+  "salesByStatus": {
+    "pending": 1,
+    "paid": 8,
+    "expired": 1,
+    "failed": 1,
+    "cancelled": 1
+  }
+}
