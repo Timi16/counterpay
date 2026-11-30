@@ -1,0 +1,23 @@
+/* Generated from design/screens/Main.dc.html. */
+a[data-p]{transition:background-color .15s ease-out}
+a[data-p]:hover{background:#262C66!important}
+a[data-q]:hover{background:#F4F5F9!important}
+@container (max-width:900px){header nav{display:none!important}
+}
+@container (max-width:600px){[data-t]{display:none!important}
+}
+@container (max-width:430px){header a[data-p]{padding:0 12px!important}
+header a[href="/signin"]{padding:0 4px!important}
+}
+@container (min-width:560px) and (max-width:1150px){[data-m]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+summary::-webkit-details-marker{display:none}
+svg[data-x]{transition:transform .16s ease-out}
+details[open] svg[data-x]{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){svg[data-x]{transition:none}
+}
+
+a[data-p],a[data-q]{transition:background-color .15s ease-out}
+
+[data-off]{visibility:hidden;opacity:0}
+
